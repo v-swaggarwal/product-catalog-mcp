@@ -1,0 +1,19 @@
+{
+  "name": "product-catalog-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Excel-backed product catalog MCP server",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:http": "node src/http-server.js",
+    "init-data": "node scripts/init-data.js",
+    "check": "node --check src/server.js && node --check src/http-server.js && node --check scripts/init-data.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "express": "^5.1.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.25.76"
+  }
+}

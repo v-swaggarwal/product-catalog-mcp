@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">JOUST DATA + EXCEL</p>
+        <h1>Product Catalog</h1>
+        <p class="subtitle">Search, add, update, delete, import, and export products.</p>
+      </div>
+      <div class="actions">
+        <label class="button secondary" for="excel-file">Import Excel</label>
+        <input id="excel-file" type="file" accept=".xlsx,.xls" hidden>
+        <button id="export-button" class="button secondary">Export Excel</button>
+        <button id="add-button" class="button">Add product</button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search by product name, ID, SKU, category...">
+      <span id="status">Loading products...</span>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Description</th><th>Category</th>
+            <th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="product-rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>No products found.</div>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form id="product-form">
+      <div class="dialog-title">
+        <h2 id="editor-title">Add product</h2>
+        <button type="button" id="close-button" class="icon">×</button>
+      </div>
+      <input id="record-id" type="hidden">
+      <div class="grid">
+        <label>Product ID<input name="productId" required></label>
+        <label>Name<input name="name" required></label>
+        <label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+        <label>Price<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Category<input name="category"></label>
+        <label>SKU<input name="sku"></label>
+        <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
+        <label>Status
+          <select name="status">
+            <option>Active</option><option>Inactive</option><option>Discontinued</option>
+          </select>
+        </label>
+        <label>Manufacturer<input name="manufacturer"></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-button" class="button secondary">Cancel</button>
+        <button type="submit" class="button">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

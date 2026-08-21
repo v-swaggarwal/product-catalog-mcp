@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "product-catalog": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/src/server.js"
+      ]
+    }
+  }
+}
