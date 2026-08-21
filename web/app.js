@@ -34,7 +34,8 @@ async function request(url, options) {
 async function loadProducts() {
   statusText.textContent = "Loading products...";
   try {
-    products = await request(collectionUrl);
+    const data = await request(collectionUrl);
+    products = Array.isArray(data) ? data : data.items ?? [];
     render();
   } catch (error) {
     statusText.textContent = `Load failed: ${error.message}`;
